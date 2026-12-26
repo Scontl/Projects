@@ -1,22 +1,26 @@
-try
+while (true)
 {
-    Console.Write("Цена: ");
-    decimal price = decimal.Parse(Console.ReadLine());
+    try
+    {
+        Console.Write("Цена: ");
+        decimal price = decimal.Parse(Console.ReadLine());
 
-    Product p = new Product("Чай", price);
-    p.Show();
-}
-catch (FormatException)
-{
-    Console.WriteLine("Нужно ввести число");
-}
-catch (ArgumentException ex)
-{
-    Console.WriteLine(ex.Message);
-}
-finally
-{
-    Console.WriteLine("Операция завершена");
+        Product p = new Product("Чай", price);
+        p.Show();
+        break;
+    }
+    catch (FormatException)
+    {
+        Console.WriteLine("Нужно ввести число");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine(ex.Message);
+    }
+    finally
+    {
+        Console.WriteLine("Операция завершена");
+    }
 }
 
 class Product
